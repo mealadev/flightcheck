@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flightcheck"
+version = "1.0.0"
+description = "Automated post-flight root-cause diagnostics and incident reporting for UAV flight logs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "Brandon Himpfen", email = "brandon@meala.dev"}
+]
+keywords = ["uav", "drone", "ardupilot", "px4", "telemetry", "diagnostics", "parquet", "flight-logs"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+parquet = [
+    "pyarrow>=14.0.0",
+    "pandas>=2.0.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "pyarrow>=14.0.0",
+    "pandas>=2.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/mealadev/flightcheck"
+Repository = "https://github.com/mealadev/flightcheck"
+Issues = "https://github.com/mealadev/flightcheck/issues"
+Ecosystem = "https://meala.dev"
+
+[project.scripts]
+flightcheck = "flightcheck.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
